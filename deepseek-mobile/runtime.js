@@ -350,6 +350,12 @@
     })
     shell.settingsBack.addEventListener('click', () => {
       document.body.classList.remove('ds-settings-detail')
+      document.body.dataset.settingsHeading = '设置'
+      const title = document.querySelector('.title-_83af2')
+      if (title) {
+        title.dataset.settingsHeading = '设置'
+        title.textContent = '设置'
+      }
     })
     let hadDialog = false
     new MutationObserver(() => {
@@ -493,6 +499,12 @@
     }
     clearTabActive(personaUi.activeClass)
     setTabActive(personaUi.navTab, personaUi.activeClass, true)
+    document.body.dataset.settingsHeading = '个性化'
+    const title = document.querySelector('.title-_83af2')
+    if (title) {
+      title.dataset.settingsHeading = '个性化'
+      title.textContent = '个性化'
+    }
     refreshPersonaControls()
     if (window.matchMedia('(max-width: 767px)').matches) {
       document.body.classList.add('ds-settings-detail')
@@ -511,6 +523,12 @@
     }
     clearTabActive(apiUi.activeClass)
     setTabActive(apiUi.navTab, apiUi.activeClass, true)
+    document.body.dataset.settingsHeading = 'API 管理'
+    const title = document.querySelector('.title-_83af2')
+    if (title) {
+      title.dataset.settingsHeading = 'API 管理'
+      title.textContent = 'API 管理'
+    }
     if (window.matchMedia('(max-width: 767px)').matches) {
       document.body.classList.add('ds-settings-detail')
     }
@@ -1097,8 +1115,15 @@
 
     if (!navigation.dataset.dsDetailBound) {
       navigation.dataset.dsDetailBound = 'true'
-      navigation.addEventListener('click', () => {
+      navigation.addEventListener('click', (event) => {
         if (window.matchMedia('(max-width: 767px)').matches) {
+          const selectedTab = event.target.closest('[role="tab"]')
+          const title = document.querySelector('.title-_83af2')
+          if (selectedTab && title) {
+            document.body.dataset.settingsHeading = selectedTab.textContent.trim()
+            title.dataset.settingsHeading = selectedTab.textContent.trim()
+            title.textContent = selectedTab.textContent.trim()
+          }
           requestAnimationFrame(() => {
             document.body.classList.add('ds-settings-detail')
           })
