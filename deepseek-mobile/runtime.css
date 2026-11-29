@@ -564,8 +564,15 @@ body {
   font-weight: 500;
   line-height: 14px;
   cursor: pointer;
+  outline: none;
   -webkit-tap-highlight-color: transparent;
   transition: color 0.25s ease;
+}
+
+.ds-tab:focus-visible {
+  outline: 2px solid var(--dsw-alias-brand-primary, #4d6bfe);
+  outline-offset: -5px;
+  border-radius: 20px;
 }
 
 .ds-tab.ds-tab-active {
@@ -586,6 +593,7 @@ body {
 }
 
 .ds-tab.ds-tab-tap .ds-tab-icon {
+  transform-origin: center center;
   animation: ds-tab-pop 0.42s cubic-bezier(0.22, 1.6, 0.36, 1);
 }
 
