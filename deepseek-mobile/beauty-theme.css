@@ -1,0 +1,130 @@
+/* ============================================================
+   Aurora Glass · DeepSeek 聊天界面美化代码
+   使用方式：设置 → 个性化 → CSS 美化代码 → 粘贴 → 应用 CSS
+   建议搭配「主题偏好 → 浅色」使用，观感最佳。
+   ============================================================ */
+
+:root {
+  --aurora-ink: #161b27;
+  --aurora-violet: #7b6cf6;
+  --aurora-blue: #5b9dff;
+  --aurora-cyan: #64d8e6;
+}
+
+/* 主界面：柔和极光渐变 + 慢速流动光 */
+.frame-_9fdf5 {
+  background:
+    radial-gradient(1100px 620px at 12% -12%, rgba(123, 108, 246, 0.16), transparent 60%),
+    radial-gradient(900px 560px at 95% 8%, rgba(100, 216, 230, 0.18), transparent 55%),
+    radial-gradient(760px 520px at 50% 115%, rgba(91, 157, 255, 0.14), transparent 62%),
+    linear-gradient(165deg, #fbfbff 0%, #f2f5fc 46%, #eef4fb 100%) !important;
+  background-attachment: fixed;
+}
+
+/* 消息区 */
+.content-_9fdf5,
+.main-_9fdf5 {
+  background: transparent !important;
+}
+
+/* 用户消息气泡：雾面玻璃 + 蓝紫渐变 + 柔和投影 */
+.bubble-_4cfe7 {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(246, 248, 255, 0.86)) !important;
+  border: 1px solid rgba(123, 108, 246, 0.14) !important;
+  color: var(--aurora-ink) !important;
+  box-shadow:
+    0 10px 26px rgba(65, 85, 140, 0.12),
+    0 2px 6px rgba(65, 85, 140, 0.06) !important;
+}
+
+/* 输入框：圆润雾面玻璃，聚焦时呼吸高光 */
+.wrapper-ed6f47 {
+  border: 1px solid rgba(123, 108, 246, 0.16) !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.78)) !important;
+  box-shadow:
+    0 14px 34px rgba(52, 64, 106, 0.12),
+    0 3px 10px rgba(52, 64, 106, 0.06) !important;
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease !important;
+}
+
+.wrapper-ed6f47:focus-within {
+  border-color: rgba(123, 108, 246, 0.38) !important;
+  box-shadow:
+    0 0 0 4px rgba(123, 108, 246, 0.09),
+    0 16px 40px rgba(52, 64, 106, 0.16) !important;
+}
+
+/* 发送按钮：渐变圆点，轻微上浮 */
+.sendButton-ed6f47 {
+  background: linear-gradient(135deg, var(--aurora-violet), var(--aurora-blue)) !important;
+  box-shadow: 0 6px 14px rgba(123, 108, 246, 0.32) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.sendButton-ed6f47:not(.disabled-ed6f47):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 9px 20px rgba(123, 108, 246, 0.4) !important;
+}
+
+/* 深度思考 / 智能搜索：选中态使用品牌渐变 */
+.toggle-ed6f47.selected-ed6f47 {
+  border-color: rgba(123, 108, 246, 0.35) !important;
+  background: linear-gradient(135deg, rgba(123, 108, 246, 0.12), rgba(91, 157, 255, 0.1)) !important;
+  color: #5d52d8 !important;
+}
+
+/* 欢迎语与提示文案 */
+.greeting-_1f155 {
+  color: var(--aurora-ink) !important;
+}
+
+.caveat-_1f155,
+.caveat-_5fa77 {
+  color: rgba(22, 27, 39, 0.48) !important;
+}
+
+/* 侧边栏：更轻盈的玻璃感 */
+.sider-ac14ac {
+  background: linear-gradient(180deg, rgba(250, 251, 255, 0.82), rgba(244, 247, 253, 0.62)) !important;
+  border-right: 1px solid rgba(123, 108, 246, 0.1) !important;
+}
+
+/* 滚动条 */
+.content-_9fdf5::-webkit-scrollbar,
+.list-ac14ac::-webkit-scrollbar {
+  width: 6px;
+}
+
+.content-_9fdf5::-webkit-scrollbar-thumb,
+.list-ac14ac::-webkit-scrollbar-thumb {
+  background: rgba(123, 108, 246, 0.18);
+  border-radius: 999px;
+}
+
+.content-_9fdf5::-webkit-scrollbar-thumb:hover,
+.list-ac14ac::-webkit-scrollbar-thumb:hover {
+  background: rgba(123, 108, 246, 0.3);
+}
+
+/* 柔和入场动画（浅色模式） */
+@media (prefers-reduced-motion: no-preference) {
+  .message-e1faee,
+  .bubble-_4cfe7 {
+    animation: aurora-rise 0.35s ease both;
+  }
+}
+
+@keyframes aurora-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

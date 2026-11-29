@@ -1,0 +1,446 @@
+/* ============================================================
+   Chroma Flow · 极光流彩高级主题
+   用法：设置 → 个性化 → CSS 美化代码 → 粘贴 → 应用 CSS
+   纯 CSS 实现，无需修改 HTML。浅色 / 深色模式都可使用。
+   ============================================================ */
+
+/* ---------- 全局色板：把所有文字统一提亮为白色系 ---------- */
+body,
+body[data-ds-dark-theme] {
+  color-scheme: dark;
+
+  --dsw-font-family:
+    'SF Pro Display', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui,
+    sans-serif !important;
+
+  --dsw-alias-bg-base: transparent !important;
+  --dsw-alias-bg-layer-2: rgba(13, 19, 36, 0.92) !important;
+  --dsw-alias-bg-layer-3: rgba(17, 23, 44, 0.94) !important;
+  --dsw-alias-bg-skeleton: rgba(255, 255, 255, 0.08) !important;
+
+  --dsw-alias-label-primary: #f7fbff !important;
+  --dsw-alias-label-secondary: #d8e4ff !important;
+  --dsw-alias-label-tertiary: #aab9dc !important;
+  --dsw-alias-label-caption: #94a5c8 !important;
+  --dsw-alias-label-dimmed: #8090b5 !important;
+  --dsw-alias-label-primary-foreground: #ffffff !important;
+  --dsw-alias-label-primary-inverted: #0a1020 !important;
+
+  --dsw-alias-border-l1: rgba(255, 255, 255, 0.08) !important;
+  --dsw-alias-border-l2: rgba(255, 255, 255, 0.16) !important;
+  --dsw-alias-border-l2-darkmode-thin: rgba(255, 255, 255, 0.1) !important;
+  --dsw-alias-border-l3: rgba(255, 255, 255, 0.2) !important;
+  --dsw-alias-border-inverted: rgba(255, 255, 255, 0.12) !important;
+
+  --dsw-alias-interactive-bg-hover: rgba(255, 255, 255, 0.1) !important;
+  --dsw-alias-interactive-bg-active: rgba(255, 255, 255, 0.16) !important;
+  --dsw-alias-interactive-bg-hover-accent: rgba(255, 255, 255, 0.18) !important;
+  --dsw-alias-interactive-bg-hover-danger: rgba(255, 90, 120, 0.16) !important;
+
+  --dsw-specific-bubble: rgba(255, 255, 255, 0.1) !important;
+  --dsw-specific-input-major: rgba(10, 16, 32, 0.78) !important;
+  --dsw-specific-login-input: rgba(10, 16, 32, 0.7) !important;
+  --dsw-specific-menu: rgba(13, 19, 36, 0.96) !important;
+  --dsw-specific-selector: rgba(255, 255, 255, 0.1) !important;
+  --dsw-specific-sidebar-fill: transparent !important;
+  --dsw-specific-sidebar-nav-item-hover: rgba(255, 255, 255, 0.08) !important;
+  --dsw-specific-sidebar-nav-item-active-accent: rgba(255, 255, 255, 0.12) !important;
+
+  --dsw-alias-brand-primary: #8b7bff !important;
+  --dsw-alias-brand-text: #8feeff !important;
+  --dsw-alias-button-primary-fill: #8b7bff !important;
+  --dsw-alias-button-primary-hover: #a497ff !important;
+  --dsw-alias-button-elevated-fill: rgba(255, 255, 255, 0.08) !important;
+  --dsw-alias-button-ghost-active-fill: rgba(255, 255, 255, 0.12) !important;
+  --dsw-alias-button-ghost-active-border: rgba(255, 255, 255, 0.28) !important;
+
+  --dsw-alias-markdown-inline-code: rgba(255, 255, 255, 0.14) !important;
+  --dsw-alias-markdown-code-block: rgba(5, 9, 20, 0.85) !important;
+  --dsw-alias-markdown-code-block-banner: rgba(255, 255, 255, 0.07) !important;
+  --dsw-alias-markdown-tag: rgba(255, 255, 255, 0.1) !important;
+  --dsw-alias-markdown-placeholder: rgba(255, 255, 255, 0.08) !important;
+
+  --dsw-alias-toast-bg: rgba(17, 23, 44, 0.96) !important;
+  --dsw-alias-tooltip-bg: rgba(10, 16, 32, 0.96) !important;
+
+  font-family: var(--dsw-font-family);
+  color: var(--dsw-alias-label-primary);
+}
+
+/* ---------- 彩色流动背景 ---------- */
+.frame-_9fdf5 {
+  background:
+    radial-gradient(58% 58% at 12% 8%, rgba(255, 79, 216, 0.36), transparent 66%),
+    radial-gradient(54% 54% at 88% 6%, rgba(95, 242, 255, 0.3), transparent 66%),
+    radial-gradient(70% 70% at 50% 108%, rgba(139, 92, 255, 0.4), transparent 70%),
+    linear-gradient(125deg, #060a18 0%, #1b0b33 30%, #06202c 60%, #2a0a24 100%) !important;
+  background-size: 220% 220%, 220% 220%, 220% 220%, 260% 260% !important;
+  background-attachment: fixed;
+  animation: chroma-flow 24s ease-in-out infinite;
+}
+
+/* 低透明霓虹网格，增强层次但不挡内容 */
+.frame-_9fdf5::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 52px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 52px);
+  mask-image: radial-gradient(120% 120% at 50% 40%, #000 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(120% 120% at 50% 40%, #000 30%, transparent 78%);
+}
+
+.sider-ac14ac,
+.main-_9fdf5 {
+  position: relative;
+  z-index: 1;
+}
+
+.main-_9fdf5,
+.content-_9fdf5,
+.view-_5fa77,
+.header-_5fa77 {
+  background: transparent !important;
+}
+
+@keyframes chroma-flow {
+  0%,
+  100% {
+    background-position:
+      0% 30%,
+      100% 20%,
+      50% 100%,
+      0% 50%;
+  }
+  50% {
+    background-position:
+      100% 70%,
+      0% 60%,
+      50% 0%,
+      100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame-_9fdf5 {
+    animation: none;
+  }
+}
+
+/* ---------- 侧边栏：会话标题全部白字 ---------- */
+.sider-ac14ac {
+  background: linear-gradient(180deg, rgba(8, 12, 24, 0.82), rgba(6, 9, 18, 0.9)) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.sider-ac14ac [class*='sectionHeader-'] {
+  color: rgba(216, 228, 255, 0.8) !important;
+  background: transparent !important;
+}
+
+.sider-ac14ac [class*='item-'],
+.sider-ac14ac [class*='title-'] {
+  color: #f7fbff !important;
+}
+
+.sider-ac14ac [class*='item-']:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.sider-ac14ac [class*='active-'] {
+  color: #ffffff !important;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 79, 216, 0.26),
+    rgba(95, 242, 255, 0.18)
+  ) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 6px 22px rgba(0, 0, 0, 0.22);
+}
+
+.sider-ac14ac [class*='active-'] [class*='title-'] {
+  color: #ffffff !important;
+}
+
+.newChat-ac14ac {
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+.newChat-ac14ac:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+.settings-ac14ac,
+.settingsLabel-ac14ac {
+  color: #f7fbff !important;
+}
+
+.settings-ac14ac:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* ---------- 品牌名与欢迎语：流光渐变字 ---------- */
+[class*='appName-'] {
+  color: #ffffff !important;
+  font-weight: 600;
+  text-shadow: 0 0 18px rgba(139, 123, 255, 0.5);
+}
+
+.greeting-_1f155 {
+  color: #ffffff !important;
+  font-weight: 600;
+  text-shadow:
+    0 0 18px rgba(139, 123, 255, 0.55),
+    0 0 46px rgba(95, 242, 255, 0.32);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  [class*='appName-'],
+  .greeting-_1f155 {
+    background: linear-gradient(92deg, #ffffff 0%, #ffd1f4 26%, #b9f6ff 58%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    text-shadow: none;
+  }
+}
+
+/* ---------- 用户气泡：深色玻璃 + 彩色描边 ---------- */
+.bubble-_4cfe7 {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.07)
+  ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+  border-radius: var(--dsx-bubble-radius, 18px) !important;
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ---------- 输入框：暗色玻璃 + 流光边框 ---------- */
+.wrapper-ed6f47 {
+  background: rgba(8, 13, 26, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.wrapper-ed6f47:focus-within {
+  border-color: rgba(185, 246, 255, 0.7) !important;
+  box-shadow:
+    0 0 0 3px rgba(139, 123, 255, 0.18),
+    0 0 34px rgba(95, 242, 255, 0.18),
+    0 14px 44px rgba(0, 0, 0, 0.3) !important;
+}
+
+.textarea-ed6f47 {
+  color: #ffffff !important;
+  caret-color: #8feeff;
+}
+
+.textarea-ed6f47::placeholder {
+  color: rgba(216, 228, 255, 0.62) !important;
+}
+
+.inputContainer-_5fa77 {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 30%,
+    rgba(6, 9, 18, 0.9) 30%,
+    rgba(6, 9, 18, 0.98) 100%
+  ) !important;
+}
+
+/* ---------- 发送按钮：彩色渐变 ---------- */
+.sendButton-ed6f47 {
+  background: linear-gradient(135deg, #ff4fd8, #8b7bff 52%, #5ff2ff) !important;
+  color: #0a1020 !important;
+  box-shadow:
+    0 8px 24px rgba(139, 123, 255, 0.35),
+    0 0 18px rgba(95, 242, 255, 0.22) !important;
+}
+
+.sendButton-ed6f47:not(.disabled-ed6f47):hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 10px 30px rgba(139, 123, 255, 0.45),
+    0 0 26px rgba(255, 79, 216, 0.3) !important;
+}
+
+/* ---------- 深度思考 / 智能搜索 ---------- */
+.toggle-ed6f47 {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #eef5ff !important;
+}
+
+.toggle-ed6f47:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.toggle-ed6f47.selected-ed6f47 {
+  border-color: rgba(185, 246, 255, 0.5) !important;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 79, 216, 0.22),
+    rgba(95, 242, 255, 0.16)
+  ) !important;
+  color: #ffffff !important;
+}
+
+/* ---------- 消息正文、代码、提示文案 ---------- */
+.ds-markdown {
+  color: #f2f8ff !important;
+}
+
+.ds-markdown strong {
+  color: #ffffff;
+}
+
+.ds-markdown a {
+  color: #8feeff;
+  text-decoration-color: rgba(143, 238, 255, 0.5);
+}
+
+.ds-markdown pre {
+  background: rgba(5, 9, 20, 0.8) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+.ds-markdown code {
+  color: #ffd1f4;
+}
+
+.title-_5fa77 {
+  color: #f7fbff !important;
+}
+
+.caveat-_1f155,
+.caveat-_5fa77 {
+  color: rgba(216, 228, 255, 0.62) !important;
+}
+
+/* ---------- 设置弹窗 ---------- */
+[role='dialog'] {
+  background: rgba(10, 15, 30, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #f7fbff !important;
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.55),
+    0 0 60px rgba(139, 123, 255, 0.14) !important;
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+}
+
+[role='dialog'] [class*='title-'] {
+  color: #ffffff !important;
+}
+
+[role='dialog'] [class*='navItem-'] {
+  color: #d8e4ff !important;
+}
+
+[role='dialog'] [class*='navItemActive-'] {
+  background: linear-gradient(
+    135deg,
+    rgba(139, 123, 255, 0.26),
+    rgba(95, 242, 255, 0.16)
+  ) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+[role='dialog'] [class*='label-'] {
+  color: #f7fbff !important;
+}
+
+[role='dialog'] [class*='description-'] {
+  color: #aab9dc !important;
+}
+
+[role='dialog'] [class*='themeOption-'] {
+  color: #eef5ff !important;
+}
+
+/* 个性化面板控件 */
+.ds-input,
+.ds-textarea,
+.ds-btn-secondary,
+.ds-btn-ghost {
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #f7fbff !important;
+}
+
+.ds-input:focus,
+.ds-textarea:focus {
+  border-color: rgba(185, 246, 255, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(139, 123, 255, 0.16) !important;
+}
+
+.ds-btn-primary {
+  background: linear-gradient(135deg, #ff4fd8, #8b7bff 52%, #5ff2ff) !important;
+  color: #0a1020 !important;
+  font-weight: 600;
+}
+
+.ds-radius-chip {
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #d8e4ff !important;
+}
+
+.ds-radius-chip.is-active {
+  border-color: rgba(185, 246, 255, 0.6) !important;
+  background: rgba(139, 123, 255, 0.24) !important;
+  color: #ffffff !important;
+}
+
+.ds-persona-theme {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #eef5ff !important;
+}
+
+.ds-persona-theme.is-active {
+  border-color: rgba(185, 246, 255, 0.6) !important;
+  box-shadow: 0 0 16px rgba(95, 242, 255, 0.2) !important;
+}
+
+.ds-link {
+  color: #8feeff !important;
+}
+
+/* ---------- 滚动条 ---------- */
+.content-_9fdf5::-webkit-scrollbar,
+.list-ac14ac::-webkit-scrollbar {
+  width: 6px;
+}
+
+.content-_9fdf5::-webkit-scrollbar-thumb,
+.list-ac14ac::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(255, 79, 216, 0.6), rgba(95, 242, 255, 0.6));
+  border-radius: 999px;
+}
+
+::selection {
+  background: rgba(139, 123, 255, 0.5);
+  color: #ffffff;
+}
